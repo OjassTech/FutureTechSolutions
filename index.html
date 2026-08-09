@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Future Tech Solutions – Professional computer repair, networking, doorstep IT support and remote support in Kolkata.">
+<title>Future Tech Solutions | Computer Repair & IT Support – Kolkata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:#050E1A;color:#E8F4FF;line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font:inherit}
+
+/* ── VARIABLES ── */
+:root{
+  --navy:#050E1A;
+  --navy2:#0A1929;
+  --navy3:#0F2640;
+  --steel:#1A3A5C;
+  --cyan:#00D4FF;
+  --cyan2:#0099CC;
+  --white:#F0F6FF;
+  --muted:#7A9BB5;
+  --card-bg:rgba(15,38,64,0.7);
+  --border:rgba(0,212,255,0.15);
+  --radius:14px;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#050E1A}
+::-webkit-scrollbar-thumb{background:#1A3A5C;border-radius:3px}
+
+/* ── UTILITY ── */
+.container{width:92%;max-width:1140px;margin:auto}
+.section-label{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.section-title{font-family:'Rajdhani',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:12px}
+.section-sub{color:var(--muted);font-size:15px;max-width:560px}
+.section-head{text-align:center;margin-bottom:52px}
+.section-head .section-sub{margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:8px;font-weight:600;font-size:14px;transition:all .25s ease;cursor:pointer;border:none}
+.btn-primary{background:var(--cyan);color:#050E1A}
+.btn-primary:hover{background:#33DDFF;transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,212,255,0.35)}
+.btn-outline{background:transparent;color:var(--cyan);border:1.5px solid var(--cyan)}
+.btn-outline:hover{background:rgba(0,212,255,0.1);transform:translateY(-1px)}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+.reveal-delay-6{transition-delay:.6s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0;transition:all .3s ease}
+nav.scrolled{background:rgba(5,14,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--white)}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{display:flex;gap:10px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{width:22px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(5,14,26,.98);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:24px;flex-direction:column;gap:0;z-index:99}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 0;font-size:16px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--border);transition:color .2s}
+.mobile-menu a:last-child{border-bottom:none}
+.mobile-menu a:hover{color:var(--cyan)}
+.mobile-menu .mobile-btns{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:68px}
+.hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-glow{position:absolute;top:-10%;right:-5%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,255,.12) 0%,transparent 65%);pointer-events:none;z-index:1;animation:pulse 6s ease-in-out infinite}
+.hero-glow2{position:absolute;bottom:-15%;left:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(0,153,204,.08) 0%,transparent 65%);pointer-events:none;z-index:1;animation:pulse 8s ease-in-out infinite 2s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.7}}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:60px 0}
+.hero-text .eyebrow{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.hero-text .eyebrow::before{content:'';width:28px;height:2px;background:var(--cyan)}
+.hero-text h1{font-family:'Rajdhani',sans-serif;font-size:clamp(42px,5.5vw,72px);font-weight:700;line-height:1.0;color:var(--white);margin-bottom:20px}
+.hero-text h1 em{font-style:normal;color:var(--cyan);display:block}
+.hero-text p{font-size:17px;color:var(--muted);margin-bottom:36px;line-height:1.7;max-width:480px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:32px;margin-top:44px;flex-wrap:wrap}
+.stat{text-align:left}
+.stat-num{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:var(--cyan);line-height:1}
+.stat-label{font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:.5px}
+.hero-visual{display:flex;justify-content:center}
+.hero-card-stack{position:relative;width:380px;height:420px}
+.hero-device{position:absolute;background:var(--card-bg);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:20px;padding:20px;display:flex;align-items:center;gap:12px;transition:transform .3s ease}
+.hero-device:hover{transform:scale(1.02)}
+.hero-device.d1{top:0;left:0;width:260px;animation:float1 5s ease-in-out infinite}
+.hero-device.d2{top:100px;right:0;width:240px;animation:float2 6s ease-in-out infinite}
+.hero-device.d3{bottom:30px;left:20px;width:280px;animation:float1 7s ease-in-out infinite 1s}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.device-icon{width:46px;height:46px;border-radius:12px;background:rgba(0,212,255,.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid rgba(0,212,255,.2)}
+.device-text p:first-child{font-size:13px;font-weight:600;color:var(--white)}
+.device-text p:last-child{font-size:11px;color:var(--muted)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-badge{position:absolute;bottom:-10px;right:-10px;background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.3);border-radius:50px;padding:10px 18px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px);animation:float2 4s ease-in-out infinite}
+.hero-badge span{font-size:13px;font-weight:600;color:var(--white)}
+
+/* ── SERVICES ── */
+.services{padding:100px 0;background:var(--navy)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc-card{background:var(--card-bg);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .3s ease;position:relative;overflow:hidden;cursor:default}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,.06) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.svc-card:hover{border-color:rgba(0,212,255,.4);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,212,255,.1)}
+.svc-card:hover::before{opacity:1}
+.svc-img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:18px;border:1px solid var(--border);background:var(--navy3)}
+.svc-icon{font-size:36px;margin-bottom:14px;display:block}
+.svc-img-placeholder{width:100%;height:160px;border-radius:10px;margin-bottom:18px;border:1px solid var(--border);background:linear-gradient(135deg,var(--navy3),var(--steel));display:flex;align-items:center;justify-content:center;font-size:52px;opacity:.6}
+.svc-card h3{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;color:var(--white);margin-bottom:8px}
+.svc-card p{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* ── OWNER ── */
+.owner{padding:100px 0;background:var(--navy2)}
+.owner-inner{display:grid;grid-template-columns:1fr 1.6fr;gap:72px;align-items:center}
+.owner-img-wrap{position:relative}
+.owner-photo{width:100%;border-radius:20px;border:1px solid var(--border);object-fit:cover;aspect-ratio:4/5;background:linear-gradient(160deg,var(--navy3),var(--steel));display:flex;align-items:center;justify-content:center;font-size:80px;min-height:380px}
+.owner-photo-placeholder{width:100%;border-radius:20px;border:1px solid var(--border);aspect-ratio:4/5;background:linear-gradient(160deg,var(--navy3),var(--steel));display:flex;align-items:center;justify-content:center;font-size:100px;opacity:.5;min-height:380px}
+.owner-badge{position:absolute;bottom:-20px;right:-20px;background:var(--cyan);color:#050E1A;border-radius:12px;padding:16px 20px;text-align:center;box-shadow:0 8px 24px rgba(0,212,255,.35)}
+.owner-badge p:first-child{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;line-height:1}
+.owner-badge p:last-child{font-size:12px;font-weight:600}
+.owner-name{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;color:var(--white);margin-bottom:4px}
+.owner-role{color:var(--cyan);font-size:15px;font-weight:500;margin-bottom:20px}
+.owner-bio{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:28px}
+.owner-traits{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.trait{display:flex;align-items:flex-start;gap:14px}
+.trait-icon{width:38px;height:38px;border-radius:10px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.trait p:first-child{font-size:13px;font-weight:600;color:var(--white)}
+.trait p:last-child{font-size:13px;color:var(--muted)}
+
+/* ── SUPPORT ── */
+.support{padding:100px 0;background:var(--navy)}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.support-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:36px;transition:all .3s;position:relative;overflow:hidden}
+.support-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan2),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.support-card:hover{border-color:rgba(0,212,255,.35);transform:translateY(-3px);box-shadow:0 12px 36px rgba(0,212,255,.08)}
+.support-card:hover::after{transform:scaleX(1)}
+.support-icon{font-size:40px;margin-bottom:16px}
+.support-card h3{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:10px}
+.support-card p{color:var(--muted);font-size:14.5px;line-height:1.7;margin-bottom:24px}
+.support-features{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:8px}
+.support-features li{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.support-features li::before{content:'✓';color:var(--cyan);font-weight:700;font-size:13px}
+
+/* ── PORTFOLIO ── */
+.portfolio{padding:100px 0;background:var(--navy2)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.portfolio-item{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);cursor:pointer;background:var(--navy3);aspect-ratio:4/3}
+.portfolio-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.portfolio-item:hover img{transform:scale(1.06)}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,14,26,.9) 0%,transparent 60%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:18px}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay p{font-size:14px;font-weight:600;color:var(--white)}
+.portfolio-placeholder{width:100%;height:100%;background:linear-gradient(135deg,var(--navy3),var(--steel));display:flex;align-items:center;justify-content:center;font-size:48px;opacity:.4;transition:transform .4s ease}
+.portfolio-item:hover .portfolio-placeholder{transform:scale(1.06)}
+.portfolio-note{text-align:center;margin-top:28px;color:var(--muted);font-size:13.5px;background:rgba(0,212,255,.05);border:1px dashed rgba(0,212,255,.2);border-radius:10px;padding:16px}
+
+/* ── REVIEWS ── */
+.reviews{padding:100px 0;background:var(--navy)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px}
+.review-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all .3s}
+.review-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-3px)}
+.review-stars{color:#FBBF24;font-size:15px;margin-bottom:12px;letter-spacing:2px}
+.review-text{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px;font-style:italic}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--steel),var(--cyan2));display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;color:var(--white);flex-shrink:0}
+.review-name{font-size:13px;font-weight:600;color:var(--white)}
+.review-platform{font-size:11px;color:var(--muted)}
+.google-rating{background:linear-gradient(135deg,var(--navy3),rgba(0,212,255,.1));border:1px solid rgba(0,212,255,.25);border-radius:20px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.gr-left h3{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:6px}
+.gr-left p{font-size:13px;color:var(--muted)}
+.gr-score{text-align:center}
+.gr-num{font-family:'Rajdhani',sans-serif;font-size:52px;font-weight:700;color:var(--cyan);line-height:1}
+.gr-stars{color:#FBBF24;font-size:18px;letter-spacing:3px}
+.gr-count{font-size:12px;color:var(--muted);margin-top:4px}
+.gr-right{display:flex;align-items:center;gap:10px}
+.g-logo{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700}
+.g-logo span:nth-child(1){color:#4285F4}
+.g-logo span:nth-child(2){color:#EA4335}
+.g-logo span:nth-child(3){color:#FBBC04}
+.g-logo span:nth-child(4){color:#4285F4}
+.g-logo span:nth-child(5){color:#34A853}
+.g-logo span:nth-child(6){color:#EA4335}
+
+/* ── APPOINTMENT ── */
+.appointment{padding:100px 0;background:var(--navy2)}
+.appt-inner{display:grid;grid-template-columns:1fr 1.8fr;gap:56px;align-items:start}
+.appt-info h3{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:16px}
+.appt-items{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+.appt-item{display:flex;align-items:flex-start;gap:14px}
+.appt-item-icon{width:44px;height:44px;border-radius:12px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.appt-item p:first-child{font-size:14px;font-weight:600;color:var(--white)}
+.appt-item p:last-child{font-size:13px;color:var(--muted)}
+.form-wrap{background:var(--card-bg);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:20px;padding:36px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-field label{display:block;font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:13px 16px;border-radius:9px;border:1.5px solid var(--steel);background:rgba(5,14,26,.7);color:var(--white);font:inherit;font-size:14px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+.form-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A9BB5' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.12)}
+.form-field textarea{min-height:120px;resize:vertical}
+.form-field.full{grid-column:1/-1}
+.form-note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.form-submit{width:100%;padding:16px;border-radius:10px;background:var(--cyan);color:#050E1A;font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Rajdhani',sans-serif;letter-spacing:.5px}
+.form-submit:hover{background:#33DDFF;transform:translateY(-1px);box-shadow:0 8px 28px rgba(0,212,255,.35)}
+
+/* ── CONTACT ── */
+.contact{padding:100px 0;background:var(--navy)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info h2{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;color:var(--white);margin-bottom:12px}
+.contact-info p{color:var(--muted);font-size:15px;margin-bottom:32px;line-height:1.7}
+.contact-items{display:flex;flex-direction:column;gap:20px}
+.contact-item{display:flex;align-items:center;gap:16px}
+.contact-icon{width:48px;height:48px;border-radius:12px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.contact-item p:first-child{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.contact-item a,.contact-item p:last-child{font-size:15px;color:var(--white);font-weight:500;transition:color .2s}
+.contact-item a:hover{color:var(--cyan)}
+.map-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;height:340px;display:flex;flex-direction:column}
+.map-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.map-header p:first-child{font-size:14px;font-weight:600;color:var(--white)}
+.map-header p:last-child{font-size:12px;color:var(--muted)}
+.map-body{flex:1;background:var(--navy3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.map-body p{font-size:14px;color:var(--muted)}
+
+/* ── FOOTER ── */
+footer{background:#020A14;border-top:1px solid var(--border);padding:32px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--white)}
+.footer-logo span{color:var(--cyan)}
+footer p{font-size:13px;color:var(--muted)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:13px;color:var(--muted);transition:color .2s}
+.footer-links a:hover{color:var(--cyan)}
+
+/* ── LIGHTBOX ── */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:12px;border:1px solid var(--border)}
+.lightbox-close{position:fixed;top:20px;right:28px;font-size:32px;color:var(--white);cursor:pointer;opacity:.7;transition:opacity .2s;background:none;border:none;line-height:1}
+.lightbox-close:hover{opacity:1}
+
+/* ── CIRCUIT ANIMATION ── */
+#circuit-canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;gap:48px;text-align:center}
+  .hero-visual{order:-1}
+  .hero-text p,.hero-actions{max-width:100%}
+  .hero-actions{justify-content:center}
+  .hero-stats{justify-content:center}
+  .owner-inner{grid-template-columns:1fr}
+  .owner-badge{bottom:-14px;right:20px}
+  .appt-inner{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  .map-card{height:280px}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .portfolio-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .support-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-field.full{grid-column:auto}
+  .hero-card-stack{width:300px;height:360px}
+  .hero-device.d2{right:-10px}
+  .google-rating{flex-direction:column;text-align:center}
+}
+@media(max-width:520px){
+  .services-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .hero-card-stack{display:none}
+  .hero-content{padding:40px 0}
+  .footer-inner{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:30px;right:30px;background:var(--cyan);color:#050E1A;padding:14px 22px;border-radius:10px;font-weight:600;font-size:14px;z-index:999;transform:translateY(80px);opacity:0;transition:all .35s ease;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">FUTURE <span>TECH</span> SOLUTIONS</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#owner">About</a>
+      <a href="#support">Support</a>
+      <a href="#work">Our Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-outline" href="tel:6291070895">📞 Call</a>
+      <a class="btn btn-primary" href="#appointment">Book Now</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#owner" onclick="closeMobile()">About Us</a>
+  <a href="#support" onclick="closeMobile()">Support</a>
+  <a href="#work" onclick="closeMobile()">Our Work</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <div class="mobile-btns">
+    <a class="btn btn-outline" href="tel:6291070895">📞 6291070895</a>
+    <a class="btn btn-primary" href="#appointment">Book Appointment</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <canvas id="circuit-canvas"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container hero-content">
+    <div class="hero-text reveal">
+      <div class="eyebrow">Kolkata's Trusted IT Partner</div>
+      <h1>Expert Tech.<br>At Your <em>Doorstep.</em></h1>
+      <p>Professional computer repair, networking and IT support for home users and businesses — with same-day service and remote support options.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:6291070895">📞 Call Now</a>
+        <a class="btn btn-outline" href="#appointment">Book Appointment</a>
+        <a class="btn btn-outline" href="mailto:futuretechsolutions00@gmail.com">Get a Quote</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Clients Served</div></div>
+        <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Google Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="hero-card-stack">
+        <div class="hero-device d1">
+          <div class="device-icon">🖥️</div>
+          <div class="device-text">
+            <p>System Repair</p>
+            <p>Diagnosis complete</p>
+          </div>
+          <div class="status-dot"></div>
+        </div>
+        <div class="hero-device d2">
+          <div class="device-icon">🌐</div>
+          <div class="device-text">
+            <p>Network Setup</p>
+            <p>Connected — 1Gbps</p>
+          </div>
+          <div class="status-dot"></div>
+        </div>
+        <div class="hero-device d3">
+          <div class="device-icon">💻</div>
+          <div class="device-text">
+            <p>Remote Support</p>
+            <p>Session active</p>
+          </div>
+          <div class="status-dot"></div>
+        </div>
+        <div class="hero-badge">
+          <div class="status-dot"></div>
+          <span>Available Today</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">What We Do</div>
+      <div class="section-title">Complete IT Solutions</div>
+      <p class="section-sub">From hardware repairs to full network infrastructure — we handle every layer of your tech.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-img-placeholder">🖥️</div>
+        <h3>PC Build & Assembly</h3>
+        <p>Custom PC builds, component selection, upgrades and performance tuning tailored to your needs and budget.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-2">
+        <div class="svc-img-placeholder">💻</div>
+        <h3>Computer & Laptop Repair</h3>
+        <p>Hardware diagnostics, motherboard-level repair, SSD/RAM upgrades and OS troubleshooting.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-3">
+        <div class="svc-img-placeholder">🌐</div>
+        <h3>LAN & Networking</h3>
+        <p>Structured cabling, switch and router setup, Wi-Fi optimization and full network troubleshooting.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-img-placeholder">🗄️</div>
+        <h3>Server & Rack Setup</h3>
+        <p>Server installation, rack organization, cable management and network equipment configuration.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-2">
+        <div class="svc-img-placeholder">💾</div>
+        <h3>Data Recovery</h3>
+        <p>Professional recovery assistance for failed HDDs, SSDs, USB drives and other storage devices.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-3">
+        <div class="svc-img-placeholder">🔐</div>
+        <h3>Windows Password Recovery</h3>
+        <p>Authorized password reset and recovery support for your own systems — fast and secure.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-1">
+        <div class="svc-img-placeholder">🖨️</div>
+        <h3>Printer Setup & Support</h3>
+        <p>Driver installation, network sharing, printer configuration, calibration and troubleshooting.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-2">
+        <div class="svc-img-placeholder">🪟</div>
+        <h3>Windows Troubleshooting</h3>
+        <p>BSOD fixes, driver conflicts, startup failures and system performance optimization.</p>
+      </div>
+      <div class="svc-card reveal reveal-delay-3">
+        <div class="svc-img-placeholder">⚡</div>
+        <h3>UPS & Power Setup</h3>
+        <p>UPS installation, battery replacement, power management for computers and small server environments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER / ABOUT -->
+<section id="owner" class="owner">
+  <div class="container owner-inner">
+    <div class="reveal">
+      <div class="owner-img-wrap">
+        <!-- Replace src with owner photo path e.g. src="owner.jpg" -->
+        <div class="owner-photo-placeholder">👨‍💻</div>
+        <div class="owner-badge">
+          <p>5+</p>
+          <p>Years in IT</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="section-label">Meet the Expert</div>
+      <div class="owner-name">Your Name Here</div>
+      <div class="owner-role">Founder & Lead IT Technician · Future Tech Solutions</div>
+      <p class="owner-bio">
+        With over 5 years of hands-on experience in computer hardware, networking and enterprise IT support across Kolkata, I built Future Tech Solutions with one goal: to give every client — whether a home user or a growing business — the same quality of service that was once only available to large corporations.<br><br>
+        I handle every job personally, which means you always speak to the person doing the work. No middlemen, no guesswork — just reliable, honest technical support at your doorstep or screen.
+      </p>
+      <div class="owner-traits">
+        <div class="trait">
+          <div class="trait-icon">🎓</div>
+          <div>
+            <p>Certified IT Professional</p>
+            <p>Trained in hardware, networking and enterprise systems</p>
+          </div>
+        </div>
+        <div class="trait">
+          <div class="trait-icon">🚗</div>
+          <div>
+            <p>Doorstep & Remote Support</p>
+            <p>Available across Kolkata for on-site and remote sessions</p>
+          </div>
+        </div>
+        <div class="trait">
+          <div class="trait-icon">🛡️</div>
+          <div>
+            <p>Trusted by 200+ Clients</p>
+            <p>Homes, offices and businesses rely on us for ongoing IT support</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="tel:6291070895">📞 Speak to Me Directly</a>
+        <a class="btn btn-outline" href="#appointment">Book a Session</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT OPTIONS -->
+<section id="support" class="support">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">How We Help</div>
+      <div class="section-title">Choose Your Support</div>
+      <p class="section-sub">Pick the option that fits your situation — we make it easy either way.</p>
+    </div>
+    <div class="support-grid">
+      <div class="support-card reveal reveal-delay-1">
+        <div class="support-icon">🚗</div>
+        <h3>Doorstep IT Support</h3>
+        <p>We come to your home or office at a time that suits you. No packing up your machine, no waiting in queues — we bring the workshop to you.</p>
+        <ul class="support-features">
+          <li>Covers all of Kolkata</li>
+          <li>Hardware diagnosis on-site</li>
+          <li>Network setup & cabling</li>
+          <li>Same-day slots available</li>
+        </ul>
+        <a class="btn btn-primary" href="#appointment">Book Doorstep Support</a>
+      </div>
+      <div class="support-card reveal reveal-delay-2">
+        <div class="support-icon">💻</div>
+        <h3>Remote Computer Support</h3>
+        <p>Get instant software and OS support without leaving your desk. We use secure, industry-standard tools to connect and fix the problem live.</p>
+        <ul class="support-features">
+          <li>Available India-wide</li>
+          <li>Secure remote session</li>
+          <li>Software, drivers & Windows fixes</li>
+          <li>No travel needed</li>
+        </ul>
+        <a class="btn btn-outline" href="#appointment">Book Remote Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="work" class="portfolio">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Our Work</div>
+      <div class="section-title">Hands-On IT Projects</div>
+      <p class="section-sub">A selection of real jobs — server builds, network setups, hardware repairs and more.</p>
+    </div>
+    <div class="portfolio-grid" id="portfolio-grid">
+      <!-- Placeholders — replace with real images -->
+      <div class="portfolio-item reveal reveal-delay-1" onclick="openLightbox(this)">
+        <div class="portfolio-placeholder">🗄️</div>
+        <div class="portfolio-overlay"><p>Server Rack Setup</p></div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2" onclick="openLightbox(this)">
+        <div class="portfolio-placeholder">🌐</div>
+        <div class="portfolio-overlay"><p>Network Cabling</p></div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-3" onclick="openLightbox(this)">
+        <div class="portfolio-placeholder">🖥️</div>
+        <div class="portfolio-overlay"><p>Custom PC Build</p></div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-1" onclick="openLightbox(this)">
+        <div class="portfolio-placeholder">💻</div>
+        <div class="portfolio-overlay"><p>Laptop Repair</p></div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-2" onclick="openLightbox(this)">
+        <div class="portfolio-placeholder">🔌</div>
+        <div class="portfolio-overlay"><p>Switch & Patch Panel</p></div>
+      </div>
+      <div class="portfolio-item reveal reveal-delay-3" onclick="openLightbox(this)">
+        <div class="portfolio-placeholder">⚡</div>
+        <div class="portfolio-overlay"><p>UPS Installation</p></div>
+      </div>
+    </div>
+    <!-- <div class="portfolio-note reveal">
+      📸 <strong>Replace placeholder slots above with your actual work photos.</strong> Add <code>src="your-image.jpg"</code> to each portfolio item. Click any tile to see fullscreen view.
+    </div> -->
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Client Reviews</div>
+      <div class="section-title">What People Say</div>
+      <p class="section-sub">Real feedback from real clients in Kolkata and beyond.</p>
+    </div>
+
+    <div class="google-rating reveal" style="margin-bottom:40px">
+      <div class="gr-left">
+        <h3>Rated on Google</h3>
+        <p>Based on verified customer reviews</p>
+      </div>
+      <div class="gr-score">
+        <div class="gr-num">4.9</div>
+        <div class="gr-stars">★★★★★</div>
+        <div class="gr-count">Based on Google Reviews</div>
+      </div>
+      <div class="gr-right">
+        <div class="g-logo">
+          <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Absolutely excellent service. He came to my home the same afternoon, diagnosed the problem in minutes and had my laptop running perfectly. Very professional and honest about pricing."</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Rahul M.</div>
+            <div class="review-platform">Google Review · Kolkata</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Set up our entire office network from scratch. Neat cabling, everything labelled properly, and he walked us through it all. Highly recommended for any business IT work."</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div>
+            <div class="review-name">Sourav D.</div>
+            <div class="review-platform">Google Review · Kolkata</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-3">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Remote session was smooth and the problem was fixed within 30 minutes. No fuss, no confusion. Will definitely call again for any future IT issues."</p>
+        <div class="review-author">
+          <div class="review-avatar">P</div>
+          <div>
+            <div class="review-name">Priya B.</div>
+            <div class="review-platform">Google Review · Kolkata</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Data recovery from a dead hard drive — I thought everything was gone. Got back almost everything. Incredible work and very patient throughout the process."</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Ananya K.</div>
+            <div class="review-platform">Google Review · Kolkata</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Built a custom PC for me within budget. Chose the right components, assembled it cleanly, installed everything and showed me how it all works. Great value and great service."</p>
+        <div class="review-author">
+          <div class="review-avatar">D</div>
+          <div>
+            <div class="review-name">Debashish R.</div>
+            <div class="review-platform">Google Review · Kolkata</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-3">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Set up our server room with proper rack, switches and UPS. Very thorough and explained everything clearly. Will be using Future Tech Solutions as our regular IT partner."</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Manas G.</div>
+            <div class="review-platform">Google Review · Kolkata</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment" class="appointment">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Get Started</div>
+      <div class="section-title">Book an Appointment</div>
+      <p class="section-sub">Tell us when you need support — your request goes straight to us on WhatsApp.</p>
+    </div>
+    <div class="appt-inner">
+      <div class="reveal">
+        <h3>Why book with us?</h3>
+        <p class="section-sub" style="font-size:14px">Fast, transparent and no surprise charges. We confirm every booking personally.</p>
+        <div class="appt-items">
+          <div class="appt-item">
+            <div class="appt-item-icon">⚡</div>
+            <div>
+              <p>Fast Response</p>
+              <p>We confirm within 1 hour during business hours</p>
+            </div>
+          </div>
+          <div class="appt-item">
+            <div class="appt-item-icon">💬</div>
+            <div>
+              <p>WhatsApp Booking</p>
+              <p>Your details go directly to us — no bots, no delay</p>
+            </div>
+          </div>
+          <div class="appt-item">
+            <div class="appt-item-icon">🛡️</div>
+            <div>
+              <p>No Surprise Costs</p>
+              <p>We discuss pricing upfront before starting any work</p>
+            </div>
+          </div>
+          <div class="appt-item">
+            <div class="appt-item-icon">📍</div>
+            <div>
+              <p>Kolkata-Wide Coverage</p>
+              <p>Doorstep support across all major areas in Kolkata</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="form-wrap">
+          <form onsubmit="sendWhatsApp(event)">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="name">Your Name *</label>
+                <input id="name" placeholder="Full name" required>
+              </div>
+              <div class="form-field">
+                <label for="phone">Mobile Number *</label>
+                <input id="phone" type="tel" placeholder="10-digit number" required>
+              </div>
+              <div class="form-field">
+                <label for="service">Service Required *</label>
+                <select id="service" required>
+                  <option value="">Select a service</option>
+                  <option>Computer / Laptop Repair</option>
+                  <option>PC Build & Assembly</option>
+                  <option>Networking / LAN Support</option>
+                  <option>Server / Rack Setup</option>
+                  <option>Data Recovery</option>
+                  <option>Windows Support</option>
+                  <option>Printer Setup</option>
+                  <option>UPS & Power Support</option>
+                  <option>IT Consultation</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="type">Support Type *</label>
+                <select id="type" required>
+                  <option value="">Select type</option>
+                  <option>Doorstep Support</option>
+                  <option>Remote Computer Support</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="date">Preferred Date *</label>
+                <input id="date" type="date" required>
+              </div>
+              <div class="form-field">
+                <label for="time">Preferred Time *</label>
+                <select id="time" required>
+                  <option value="">Select time slot</option>
+                  <option>10:00 AM – 12:00 PM</option>
+                  <option>12:00 PM – 2:00 PM</option>
+                  <option>2:00 PM – 4:00 PM</option>
+                  <option>4:00 PM – 6:00 PM</option>
+                  <option>6:00 PM – 8:00 PM</option>
+                  <option>Specific time (mention below)</option>
+                </select>
+              </div>
+              <div class="form-field full">
+                <label for="problem">Problem / Requirement *</label>
+                <textarea id="problem" placeholder="Briefly describe what support you need..." required></textarea>
+              </div>
+              <div class="form-field full">
+                <button class="form-submit" type="submit">💬 Send Request on WhatsApp</button>
+                <p class="form-note">WhatsApp will open with your details pre-filled. We'll confirm your appointment directly.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container contact-inner">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Need IT Support?</h2>
+      <p>Reach out directly — whether you have a quick question or need to book an urgent repair, we respond fast.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <p>Phone / WhatsApp</p>
+            <a href="tel:6291070895">6291070895</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <p>Email</p>
+            <a href="mailto:futuretechsolutions00@gmail.com">futuretechsolutions00@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <p>Location</p>
+            <p>Kolkata, West Bengal</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <p>Working Hours</p>
+            <p>Mon – Sat · 10:00 AM – 8:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="tel:6291070895">📞 Call Now</a>
+        <a class="btn btn-outline" href="https://maps.app.goo.gl/E7MGncP4sfu9yWho9" target="_blank" rel="noopener">📍 Get Directions</a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="map-card">
+        <div class="map-header">
+          <div class="contact-icon" style="width:36px;height:36px;font-size:16px">📍</div>
+          <div>
+            <p>Future Tech Solutions</p>
+            <p>Kolkata, West Bengal</p>
+          </div>
+        </div>
+        <div class="map-body">
+          <p>📍 Serving all areas in Kolkata</p>
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/E7MGncP4sfu9yWho9" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo">FUTURE <span>TECH</span> SOLUTIONS</div>
+    <p>© 2026 Future Tech Solutions · Kolkata</p>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#appointment">Book</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="Work sample">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Opening WhatsApp…</div>
+
+<script>
+/* ── NAV SCROLL ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ── HAMBURGER ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+}
+
+/* ── REVEAL ON SCROLL ── */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+/* ── CIRCUIT CANVAS ── */
+(function() {
+  const canvas = document.getElementById('circuit-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes = [], lines = [], animFrame;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    init();
+  }
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function init() {
+    nodes = [];
+    lines = [];
+    const count = Math.floor((W * H) / 28000);
+    for (let i = 0; i < count; i++) {
+      nodes.push({ x: rand(0, W), y: rand(0, H), r: rand(2, 4) });
+    }
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 180 && Math.random() > 0.5) {
+          lines.push({ a: nodes[i], b: nodes[j], prog: 0, speed: rand(0.003, 0.008), done: false, alpha: rand(0.05, 0.15) });
+        }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    lines.forEach(l => {
+      if (!l.done) l.prog = Math.min(1, l.prog + l.speed);
+      if (l.prog >= 1) l.done = true;
+      ctx.beginPath();
+      ctx.strokeStyle = `rgba(0,212,255,${l.alpha})`;
+      ctx.lineWidth = 0.8;
+      ctx.moveTo(l.a.x, l.a.y);
+      const ex = l.a.x + (l.b.x - l.a.x) * l.prog;
+      const ey = l.a.y + (l.b.y - l.a.y) * l.prog;
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+    });
+    nodes.forEach(n => {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,212,255,0.2)';
+      ctx.fill();
+    });
+    animFrame = requestAnimationFrame(draw);
+  }
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas.parentElement);
+  resize();
+  draw();
+})();
+
+/* ── LIGHTBOX ── */
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  if (!img) return; // no real image yet, skip
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ── WHATSAPP FORM ── */
+function sendWhatsApp(e) {
+  e.preventDefault();
+  const f = id => document.getElementById(id).value.trim();
+  const name = f('name'), phone = f('phone'), service = f('service'),
+        type = f('type'), date = f('date'), time = f('time'), problem = f('problem');
+  const msg = `*New Appointment Request – Future Tech Solutions*%0A%0A`
+    + `*Name:* ${enc(name)}%0A`
+    + `*Mobile:* ${enc(phone)}%0A`
+    + `*Service:* ${enc(service)}%0A`
+    + `*Support Type:* ${enc(type)}%0A`
+    + `*Preferred Date:* ${enc(date)}%0A`
+    + `*Preferred Time:* ${enc(time)}%0A`
+    + `*Problem / Requirement:* ${enc(problem)}`;
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+  setTimeout(() => window.open('https://wa.me/916291070895?text=' + msg, '_blank'), 400);
+}
+function enc(s) { return encodeURIComponent(s); }
+
+/* ── COUNTER ANIMATION ── */
+function animateCounter(el, target, suffix) {
+  let start = 0, duration = 1800;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / duration, 1);
+    el.textContent = Math.floor(p * target) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const statNums = document.querySelectorAll('.stat-num');
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const txt = el.textContent;
+      if (txt.includes('200')) animateCounter(el, 200, '+');
+      else if (txt.includes('5+')) { el.textContent = '5+'; }
+      else if (txt.includes('4.9')) { el.textContent = '4.9★'; }
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => statObserver.observe(el));
+</script>
+</body>
+</html>
